@@ -1,380 +1,439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kelvin Njoroge Macharia — Developer · FinTech · Writer</title>
-<meta name="description" content="Kelvin Njoroge Macharia is a full-stack developer (Python, React, Node.js) with a background in financial-data analysis and freelance academic/technical writing. Based in Nairobi, working remote across timezones.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://portfolio-steel-zeta-60.vercel.app/">
-<meta property="og:title" content="Kelvin Njoroge Macharia — Developer · FinTech · Writer">
-<meta property="og:description" content="Full-stack developer (Python, React, Node.js) with a background in financial-data analysis and freelance academic/technical writing.">
-<meta property="og:image" content="https://portfolio-steel-zeta-60.vercel.app/assets/og-image.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10161C;
-    --panel: #161F27;
-    --panel-2: #1C2731;
-    --paper: #F3EFE6;
-    --amber: #4E8FD8;
-    --amber-dim: #2E5F94;
-    --teal: #6FA8A0;
-    --line: rgba(78,143,216,0.18);
-    --text-dim: #93A0AA;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--ink);
-    color:var(--paper);
-    font-family:'Inter', sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  ::selection{background:var(--amber); color:var(--ink);}
-  a{color:inherit; text-decoration:none;}
-  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
-
-  /* Ticker */
-  .ticker{
-    background:var(--panel-2);
-    border-bottom:1px solid var(--line);
-    overflow:hidden;
-    white-space:nowrap;
-    padding:10px 0;
-  }
-  .ticker-track{
-    display:inline-block;
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    letter-spacing:0.06em;
-    animation: scroll 32s linear infinite;
-  }
-  .ticker-track span{ margin-right:48px; color:var(--text-dim); }
-  .ticker-track span b{ color:var(--amber); font-weight:600; }
-  @keyframes scroll{
-    0%{ transform:translateX(0); }
-    100%{ transform:translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .ticker-track{ animation:none; }
-  }
-
-  /* Nav */
-  nav{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:28px 0;
-  }
-  .logo{font-family:'JetBrains Mono', monospace; font-size:14px; color:var(--amber); letter-spacing:0.04em;}
-  .nav-links{display:flex; gap:28px; font-size:14px; color:var(--text-dim);}
-  .nav-links a:hover{ color:var(--paper); }
-
-  /* Hero */
-  header.hero{ padding:64px 0 80px; position:relative; }
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px; color:var(--amber); letter-spacing:0.14em;
-    text-transform:uppercase; margin-bottom:22px;
-    display:flex; align-items:center; gap:10px;
-  }
-  .eyebrow::before{
-    content:''; width:7px; height:7px; border-radius:50%;
-    background:var(--amber); box-shadow:0 0 8px var(--amber);
-    display:inline-block;
-  }
-  h1{
-    font-family:'Source Serif 4', serif;
-    font-weight:700;
-    font-size:clamp(2.4rem, 5.4vw, 4.1rem);
-    line-height:1.08;
-    max-width:820px;
-    color:var(--paper);
-  }
-  h1 em{ font-style:italic; color:var(--amber); }
-  .hero-sub{
-    margin-top:26px; max-width:600px; font-size:17.5px; color:var(--text-dim);
-  }
-  .hero-cta{ margin-top:38px; display:flex; gap:16px; flex-wrap:wrap; }
-  .btn{
-    font-family:'JetBrains Mono', monospace; font-size:13px;
-    padding:13px 24px; border-radius:2px; letter-spacing:0.03em;
-    border:1px solid var(--line);
-    transition: all .18s ease;
-  }
-  .btn-primary{ background:var(--amber); color:var(--ink); border-color:var(--amber); font-weight:700;}
-  .btn-primary:hover{ background:#78AFE6; }
-  .btn-ghost{ color:var(--paper); }
-  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
-
-  /* Section shell */
-  section{ padding:70px 0; border-top:1px solid var(--line); }
-  .sec-head{ display:flex; align-items:baseline; gap:18px; margin-bottom:40px; }
-  .sec-num{ font-family:'JetBrains Mono', monospace; color:var(--amber-dim); font-size:13px; }
-  .sec-title{ font-family:'Source Serif 4', serif; font-size:1.9rem; font-weight:600; }
-
-  /* Pillars */
-  .pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .pillar{ background:var(--panel); padding:30px 26px; }
-  .pillar .tag{ font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--amber); letter-spacing:0.08em; text-transform:uppercase; }
-  .pillar h3{ font-family:'Source Serif 4', serif; font-size:1.3rem; margin:12px 0 10px; }
-  .pillar p{ font-size:14.5px; color:var(--text-dim); }
-
-  /* Projects */
-  .project{
-    display:grid; grid-template-columns:120px 1fr; gap:28px;
-    padding:26px 0; border-top:1px solid var(--line);
-  }
-  .project:first-of-type{ border-top:none; }
-  .project .idx{ font-family:'JetBrains Mono', monospace; color:var(--amber-dim); font-size:13px; padding-top:4px; }
-  .project h3{ font-family:'Source Serif 4', serif; font-size:1.4rem; margin-bottom:8px; }
-  .project p{ color:var(--text-dim); font-size:15px; max-width:600px; margin-bottom:12px; }
-  .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-  .stack span{
-    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--teal);
-    border:1px solid rgba(111,168,160,0.35); padding:4px 9px; border-radius:2px;
-  }
-  .project a.link{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--amber); border-bottom:1px solid var(--amber-dim); padding-bottom:2px;}
-  .project a.link:hover{ color:#78AFE6; }
-  .project-media{
-    margin-top:16px; margin-bottom:14px; border:1px solid var(--line); border-radius:2px;
-    overflow:hidden; background:var(--panel-2); max-width:600px;
-  }
-  .project-media img, .project-media video{ display:block; width:100%; height:auto; }
-  .project-media-label{
-    font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--text-dim);
-    text-transform:uppercase; letter-spacing:0.06em; padding:8px 12px; border-top:1px solid var(--line);
-  }
-
-  /* Writing */
-  .writing-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
-  .write-card{ background:var(--panel); border:1px solid var(--line); padding:24px; }
-  .write-card .tag{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:0.07em; }
-  .write-empty{
-    background:var(--panel); border:1px dashed var(--line); padding:40px 24px;
-    text-align:center;
-  }
-  .write-empty .tag{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--amber-dim); text-transform:uppercase; letter-spacing:0.07em; }
-  .write-empty p{ color:var(--text-dim); font-size:14.5px; margin-top:10px; }
-  .write-card h4{ font-family:'Source Serif 4', serif; font-size:1.15rem; margin:10px 0 8px; }
-  .write-card h4 a:hover{ color:var(--amber); }
-  .write-card p{ font-size:14px; color:var(--text-dim); }
-
-  /* Footer / contact */
-  footer{ padding:80px 0 60px; border-top:1px solid var(--line); }
-  footer h2{
-    font-family:'Source Serif 4', serif; font-size:clamp(1.8rem,4vw,2.6rem);
-    max-width:640px; margin-bottom:28px;
-  }
-  .contact-links{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:50px; }
-  .contact-links a{
-    font-family:'JetBrains Mono', monospace; font-size:13px;
-    border:1px solid var(--line); padding:10px 18px; border-radius:2px;
-  }
-  .contact-links a:hover{ border-color:var(--amber); color:var(--amber); }
-  .fine{ font-size:12.5px; color:var(--amber-dim); font-family:'JetBrains Mono', monospace; }
-
-  @media (max-width:760px){
-    .pillars{ grid-template-columns:1fr; }
-    .project{ grid-template-columns:1fr; }
-    .writing-grid{ grid-template-columns:1fr; }
-    .nav-links{ display:none; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f30">
+  <title>Kelvin Njoroge Macharia | Software Developer</title>
+  <meta name="description" content="Portfolio of Kelvin Njoroge Macharia, a Kenya-based software developer building business systems, web applications and data tools with Python, FastAPI, JavaScript and PostgreSQL.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio-steel-zeta-60.vercel.app/">
+  <meta property="og:title" content="Kelvin Njoroge Macharia | Software Developer">
+  <meta property="og:description" content="Software developer building practical business systems, web applications and data tools.">
+  <meta property="og:image" content="https://portfolio-steel-zeta-60.vercel.app/assets/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1722;
+      --surface: #122231;
+      --surface-raised: #172b3b;
+      --paper: #f1f4f3;
+      --muted: #a6b5c0;
+      --muted-2: #758896;
+      --line: rgba(190, 211, 221, .14);
+      --blue: #69a9e8;
+      --teal: #5fd1bd;
+      --gold: #d5b477;
+      --max: 1160px;
+      --sans: "DM Sans", Arial, sans-serif;
+      --display: "Manrope", "DM Sans", sans-serif;
+      --mono: "DM Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--paper);
+      font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+    img, video { max-width: 100%; display: block; }
+    ::selection { color: var(--bg); background: var(--teal); }
+    .wrap { width: min(var(--max), calc(100% - 56px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      padding: 10px 14px; background: var(--teal); color: var(--bg);
+    }
+    .skip-link:focus { top: 12px; }
+    .mono, .eyebrow, .section-number, .project-index, .meta-label {
+      font-family: var(--mono); letter-spacing: .08em;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--teal); font-size: 11px; text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(95, 209, 189, .12);
+    }
+    .site-header {
+      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line);
+      background: rgba(12, 23, 34, .92); backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(95,209,189,.45);
+      border-radius: 10px; color: var(--teal); font: 500 13px var(--mono); background: rgba(95,209,189,.07);
+    }
+    .brand-copy strong { display: block; font: 800 13px var(--display); letter-spacing: .02em; }
+    .brand-copy small { display: block; color: var(--muted-2); font: 10px var(--mono); letter-spacing: .08em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; }
+    .nav-links a { transition: color .18s ease; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      padding: 10px 15px; border: 1px solid rgba(95,209,189,.45); border-radius: 4px;
+      color: var(--teal); font-size: 12px; font-weight: 700;
+    }
+    .nav-cta:hover { background: rgba(95,209,189,.1); }
+    .mobile-nav { display: none; }
+    .hero {
+      position: relative; overflow: hidden; padding: 104px 0 86px;
+      background:
+        radial-gradient(ellipse at 82% 26%, rgba(51,115,151,.22), transparent 36%),
+        linear-gradient(120deg, #0c1722 0%, #102333 62%, #102c35 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 56px 56px; mask-image: linear-gradient(90deg, transparent, black 75%);
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; gap: 64px; align-items: center; }
+    .hero h1 {
+      max-width: 780px; margin: 24px 0 0; font: 800 clamp(42px, 6vw, 76px)/1.06 var(--display);
+      letter-spacing: -.065em;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero-copy { max-width: 650px; margin: 24px 0 0; color: #b3c2cc; font-size: 17px; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 16px;
+      padding: 0 18px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; font-weight: 700;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--teal); color: #0b1c25; border-color: var(--teal); }
+    .button-primary:hover { background: #83e2d2; }
+    .button-secondary { color: var(--paper); }
+    .button-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    .hero-aside {
+      padding: 26px; border: 1px solid rgba(190,211,221,.18); border-radius: 8px;
+      background: linear-gradient(145deg, rgba(24,47,64,.88), rgba(16,35,49,.8));
+      box-shadow: 0 24px 70px rgba(0,0,0,.2);
+    }
+    .aside-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .aside-top span:first-child { color: var(--muted-2); font: 10px var(--mono); letter-spacing: .12em; }
+    .availability { display: inline-flex; align-items: center; gap: 7px; color: var(--teal); font-size: 10px; }
+    .availability::before { content: ""; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+    .aside-title { margin: 26px 0 18px; font: 700 19px var(--display); }
+    .focus-list { list-style: none; margin: 0; padding: 0; }
+    .focus-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); color: #d7e0e5; font-size: 12px; }
+    .focus-list li span:last-child { color: var(--teal); font: 10px var(--mono); }
+    .hero-foot {
+      position: relative; z-index: 1; display: flex; align-items: center; gap: 20px;
+      margin-top: 78px; padding-top: 20px; border-top: 1px solid var(--line);
+      color: var(--muted-2); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase;
+    }
+    .hero-foot .rule { width: 42px; height: 1px; background: var(--gold); }
+    section { padding: 94px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 38px; }
+    .section-number { color: var(--gold); font-size: 11px; }
+    .section-title { margin: 0; font: 700 clamp(27px, 3vw, 38px)/1.2 var(--display); letter-spacing: -.045em; }
+    .section-intro { max-width: 660px; margin: -18px 0 38px 36px; color: var(--muted); font-size: 14px; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; }
+    .about-statement { margin: 0; font: 700 clamp(26px, 3.2vw, 40px)/1.25 var(--display); letter-spacing: -.05em; }
+    .about-statement span { color: var(--teal); }
+    .about-copy p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .experience-note { margin-top: 26px; padding: 18px 20px; border-left: 2px solid var(--gold); background: rgba(213,180,119,.06); }
+    .experience-note strong { display: block; font-size: 12px; }
+    .experience-note span { display: block; margin-top: 5px; color: var(--muted-2); font-size: 11px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill-group { min-height: 170px; padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+    .skill-group h3 { margin: 0 0 14px; font: 700 14px var(--display); }
+    .skill-group p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project-card {
+      min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: 7px;
+      background: linear-gradient(145deg, rgba(23,43,58,.96), rgba(17,33,46,.96));
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(95,209,189,.4); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .project-index { color: var(--gold); font-size: 10px; }
+    .project-status { padding: 5px 8px; border: 1px solid rgba(95,209,189,.25); border-radius: 3px; color: var(--teal); font: 9px var(--mono); text-transform: uppercase; }
+    .project-card h3 { margin: 22px 0 10px; font: 700 21px/1.3 var(--display); letter-spacing: -.035em; }
+    .project-card p { min-height: 76px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .stack { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 20px; }
+    .stack span { padding: 5px 8px; border: 1px solid rgba(111,168,160,.25); border-radius: 3px; color: #9fc9c1; font: 9px var(--mono); }
+    .project-links { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .project-links a { color: var(--blue); font: 11px var(--mono); }
+    .project-links a:hover { color: var(--teal); }
+    .preview {
+      min-height: 150px; margin-top: 18px; padding: 18px; overflow: hidden; border: 1px solid rgba(190,211,221,.12);
+      border-radius: 5px; background: #0d1b27;
+    }
+    .preview-label { color: var(--muted-2); font: 9px var(--mono); letter-spacing: .1em; }
+    .chart-preview { display: flex; align-items: end; gap: 7px; height: 75px; margin-top: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .chart-preview i { flex: 1; display: block; height: var(--h); border-radius: 2px 2px 0 0; background: linear-gradient(0deg, #246f7c, var(--teal)); opacity: .82; }
+    .flow-preview { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: center; gap: 4px; margin-top: 24px; }
+    .flow-preview span { padding: 12px 5px; border: 1px solid rgba(95,209,189,.3); border-radius: 4px; color: #c9e6e0; text-align: center; font: 9px var(--mono); }
+    .flow-preview b { color: var(--gold); text-align: center; font: 12px var(--mono); }
+    .writing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .writing-card { padding: 20px 22px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+    .writing-card .tag { color: var(--gold); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .writing-card h3 { margin: 10px 0 7px; font: 600 16px var(--display); }
+    .writing-card h3 a:hover { color: var(--teal); }
+    .writing-card p { margin: 0; color: var(--muted); font-size: 11px; }
+    .all-writing { display: inline-block; margin-top: 22px; color: var(--blue); font: 11px var(--mono); }
+    .contact-panel {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end;
+      padding: 42px; border: 1px solid rgba(95,209,189,.2); border-radius: 8px;
+      background: radial-gradient(ellipse at 85% 50%, rgba(37,112,115,.22), transparent 38%), var(--surface);
+    }
+    .contact-panel h2 { max-width: 650px; margin: 18px 0; font: 800 clamp(30px, 4vw, 48px)/1.13 var(--display); letter-spacing: -.055em; }
+    .contact-panel h2 span { color: var(--teal); }
+    .contact-panel p { max-width: 560px; margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+    .contact-links a { padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; color: #d4e0e6; font: 10px var(--mono); }
+    .contact-links a:hover { border-color: var(--teal); color: var(--teal); }
+    footer { padding: 26px 0 34px; color: var(--muted-2); font: 10px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 38px; }
+      .hero-aside { max-width: 560px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 36px; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .contact-links { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .mobile-nav { display: block; position: relative; }
+      .mobile-nav summary {
+        list-style: none; cursor: pointer; padding: 9px 12px; border: 1px solid var(--line);
+        border-radius: 4px; color: var(--paper); font: 11px var(--mono);
+      }
+      .mobile-nav summary::-webkit-details-marker { display: none; }
+      .mobile-nav[open] .mobile-menu {
+        position: absolute; right: 0; top: 44px; z-index: 60; min-width: 180px;
+        display: grid; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 5px;
+        background: #132535; box-shadow: 0 18px 45px rgba(0,0,0,.35);
+      }
+      .mobile-menu a { padding: 11px 10px; color: var(--muted); font-size: 12px; }
+      .mobile-menu a:hover { color: var(--teal); }
+      .nav-cta { display: none; }
+      .hero { padding: 72px 0 58px; }
+      .hero h1 { font-size: clamp(39px, 12vw, 58px); }
+      .hero-copy { font-size: 15px; }
+      .hero-foot { margin-top: 52px; flex-wrap: wrap; font-size: 9px; }
+      section { padding: 70px 0; }
+      .about-grid, .project-grid, .writing-grid { grid-template-columns: 1fr; }
+      .about-grid { gap: 22px; }
+      .section-intro { margin-left: 0; }
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .skill-group { min-height: 155px; padding: 16px; }
+      .project-card { padding: 20px; }
+      .project-card p { min-height: 0; }
+      .contact-panel { padding: 26px 22px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
 </head>
 <body>
-
-  <div class="ticker">
-    <div class="ticker-track" id="tickerTrack"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Kelvin Njoroge Macharia home">
+        <span class="brand-mark" aria-hidden="true">KNM</span>
+        <span class="brand-copy"><strong>KELVIN N. MACHARIA</strong><small>SOFTWARE DEVELOPER</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#writing">Writing</a>
+      </nav>
+      <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation menu">MENU +</summary>
+        <nav class="mobile-menu" aria-label="Mobile navigation">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
   </div>
 
-  <div class="wrap">
-    <nav>
-      <div class="logo">KNM_//</div>
-      <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#writing">Writing</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-
+  <main id="main">
     <header class="hero">
-      <div class="eyebrow">Available for freelance work</div>
-      <h1>I build the tool <em>and</em> write the story behind it.</h1>
-      <p class="hero-sub">Full-stack developer (Python, React, Node.js) with a background in financial-data analysis and freelance academic/technical writing. I ship working software and explain it clearly — usually the same week.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#contact">Start a project</a>
-        <a class="btn btn-ghost" href="#work">See the work ↓</a>
+      <div class="wrap">
+        <div class="hero-inner">
+          <div>
+            <div class="eyebrow">Software development · Kenya · Remote</div>
+            <h1>I build practical software for <span>real-world problems.</span></h1>
+            <p class="hero-copy">I'm a software developer focused on business systems, web applications and data tools. I work across the frontend, backend and database layers to turn clear requirements into useful, maintainable software.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">Explore selected work <span>↗</span></a>
+              <a class="button button-secondary" href="#contact">Discuss a project <span>↗</span></a>
+            </div>
+          </div>
+          <aside class="hero-aside" aria-label="Professional focus">
+            <div class="aside-top"><span>ENGINEERING FOCUS</span><span class="availability">Open to opportunities</span></div>
+            <h2 class="aside-title">From requirements to reliable applications.</h2>
+            <ul class="focus-list">
+              <li><span>Business & operations systems</span><span>01</span></li>
+              <li><span>APIs, data & integrations</span><span>02</span></li>
+              <li><span>Responsive web experiences</span><span>03</span></li>
+              <li><span>Testing & technical support</span><span>04</span></li>
+            </ul>
+          </aside>
+        </div>
+        <div class="hero-foot"><span>Problem solving</span><span class="rule"></span><span>Thoughtful engineering</span><span class="rule"></span><span>Continuous improvement</span></div>
       </div>
     </header>
 
-    <section id="pillars">
-      <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">What I bring</span></div>
-      <div class="pillars">
-        <div class="pillar">
-          <div class="tag">Build</div>
-          <h3>Full-stack development</h3>
-          <p>HTML, CSS, JavaScript, React, Node.js, Python, FastAPI. Responsive UIs and working backends, not just mockups.</p>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><span class="section-number">01 /</span><h2 class="section-title">A little about how I work</h2></div>
+        <div class="about-grid">
+          <h3 class="about-statement">Good software starts with understanding the <span>problem.</span></h3>
+          <div class="about-copy">
+            <p>I enjoy building applications that make complex work easier to understand and manage. My interests include business process software, financial-data tools, workflow automation and practical web applications.</p>
+            <p>I value clear requirements, thoughtful interfaces, secure data handling, maintainable code and testing that checks how a system behaves in real use — not just whether a page renders.</p>
+            <div class="experience-note">
+              <strong>IT Support & Maintenance Intern · Mount Kenya University</strong>
+              <span>February – August 2025 · Supported students with basic computer fundamentals and IT support tasks.</span>
+            </div>
+          </div>
         </div>
-        <div class="pillar">
-          <div class="tag">Analyze</div>
-          <h3>FinTech & financial data</h3>
-          <p>Applied financial-data analysis and market research, translated into functioning tools — trading journals, data dashboards, reporting systems.</p>
-        </div>
-        <div class="pillar">
-          <div class="tag">Write</div>
-          <h3>Research & technical writing</h3>
-          <p>Freelance academic and technical writing across finance, STEM, and general subjects — structured, cited, and accurate.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><span class="section-number">02 /</span><h2 class="section-title">Tools I work with</h2></div>
+        <p class="section-intro">A practical toolkit across application development and IT support. I keep learning and choose tools according to the problem rather than forcing every project into one stack.</p>
+        <div class="skills-grid">
+          <article class="skill-group"><h3>Frontend</h3><p>JavaScript · React · HTML · CSS · Responsive UI · Accessibility fundamentals</p></article>
+          <article class="skill-group"><h3>Backend & APIs</h3><p>Python · FastAPI · REST API design · Application logic · Integration workflows</p></article>
+          <article class="skill-group"><h3>Data</h3><p>SQL · PostgreSQL · Data modelling · Querying · Data validation</p></article>
+          <article class="skill-group"><h3>Engineering practice</h3><p>Git · GitHub · Testing · Debugging · Windows troubleshooting · Documentation</p></article>
         </div>
       </div>
     </section>
 
     <section id="work">
-      <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Selected work</span></div>
+      <div class="wrap">
+        <div class="section-head"><span class="section-number">03 /</span><h2 class="section-title">Selected projects</h2></div>
+        <p class="section-intro">A selection of applications and tools I've worked on. Project status and links are stated as accurately as possible; some products remain under active development.</p>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top"><span class="project-index">01 / FINANCIAL TECHNOLOGY</span><span class="project-status">In development</span></div>
+            <h3>TradeX — Trading Intelligence Platform</h3>
+            <p>A trading journal and analysis platform designed to bring trade records, performance review, market context and data workflows into one workspace.</p>
+            <div class="preview" aria-label="Illustrative data visual for TradeX, not a live application screenshot">
+              <div class="preview-label">TRADE PERFORMANCE · ILLUSTRATIVE PREVIEW</div>
+              <div class="chart-preview" aria-hidden="true"><i style="--h:34%"></i><i style="--h:51%"></i><i style="--h:43%"></i><i style="--h:68%"></i><i style="--h:56%"></i><i style="--h:82%"></i><i style="--h:73%"></i><i style="--h:94%"></i><i style="--h:78%"></i><i style="--h:100%"></i></div>
+            </div>
+            <div class="stack"><span>Next.js</span><span>Python / FastAPI</span><span>PostgreSQL</span><span>Market data</span></div>
+            <div class="project-links"><a href="https://github.com/Kelvyn94/Tradex" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+          </article>
 
-      <div class="project">
-        <div class="idx">01</div>
-        <div>
-          <h3>Tradex — Trading Journal Application</h3>
-          <p>A web app for logging and reviewing trades, built with an understanding of what traders actually need to track — not a generic CRUD form. Built for a private client; live deployment isn't publicly linked to protect client confidentiality.</p>
-          <div class="stack"><span>JavaScript</span><span>Web App</span><span>FinTech</span></div>
-          <div class="project-media">
-            <video controls muted playsinline preload="metadata" poster="assets/screenshots/tradex.png">
-              <source src="assets/videos/tradex-demo.mp4" type="video/mp4">
-            </video>
-            <div class="project-media-label">Demo — logging and reviewing trades in Tradex</div>
-          </div>
-          <a class="link" href="https://github.com/Kelvyn94/Tradex" target="_blank" rel="noopener">View repository →</a>
-        </div>
-      </div>
+          <article class="project-card">
+            <div class="project-top"><span class="project-index">02 / KNOWLEDGE SYSTEMS</span><span class="project-status">Live demo</span></div>
+            <h3>Atlas Intelligence OS</h3>
+            <p>A multi-tenant knowledge platform designed to help teams search and cross-reference organisational information using retrieval-augmented generation and database-level access controls.</p>
+            <div class="preview" aria-label="Illustrative workflow diagram for Atlas Intelligence OS">
+              <div class="preview-label">KNOWLEDGE RETRIEVAL · SYSTEM FLOW</div>
+              <div class="flow-preview" aria-hidden="true"><span>Documents</span><b>→</b><span>Search</span><b>→</b><span>Answers</span></div>
+            </div>
+            <div class="stack"><span>Next.js</span><span>Node.js / Express</span><span>PostgreSQL</span><span>pgvector</span></div>
+            <div class="project-links">
+              <a href="https://atlas-intelligence-os-web.vercel.app" target="_blank" rel="noopener noreferrer">Live app ↗</a>
+              <a href="https://github.com/Kelvyn94/atlas-intelligence-os-web" target="_blank" rel="noopener noreferrer">Frontend ↗</a>
+              <a href="https://github.com/Kelvyn94/atlas-intelligence-os-api" target="_blank" rel="noopener noreferrer">Backend ↗</a>
+            </div>
+          </article>
 
-      <div class="project">
-        <div class="idx">02</div>
-        <div>
-          <h3>Atlas Intelligence OS — Multi-Tenant Executive Intelligence Platform</h3>
-          <p>A full-stack RAG platform that lets a multi-sector holding company query and cross-reference validated knowledge across every business unit — Next.js frontend, Express/PostgreSQL backend with pgvector semantic search, Gemini AI (with an automatic Groq fallback for quota limits), and Row-Level Security enforced at the database layer, not just in application code.</p>
-          <div class="stack"><span>Next.js</span><span>Node.js / Express</span><span>PostgreSQL + pgvector</span></div>
-          <a class="link" href="https://atlas-intelligence-os-web.vercel.app" target="_blank" rel="noopener">Live app →</a>
-          <a class="link" style="margin-left:16px;" href="https://github.com/Kelvyn94/atlas-intelligence-os-api" target="_blank" rel="noopener">View backend repo →</a>
-          <a class="link" style="margin-left:16px;" href="https://github.com/Kelvyn94/atlas-intelligence-os-web" target="_blank" rel="noopener">View frontend repo →</a>
-        </div>
-      </div>
+          <article class="project-card">
+            <div class="project-top"><span class="project-index">03 / CAREER TOOLS</span><span class="project-status">Browser-based tool</span></div>
+            <h3>CV Match Analyzer</h3>
+            <p>A browser-based tool that compares a CV with a job description, highlights matched and missing terms, and keeps the analysis on the user's device.</p>
+            <div class="preview" aria-label="Illustrative CV matching workflow, using no personal information">
+              <div class="preview-label">PRIVATE BY DESIGN · LOCAL ANALYSIS</div>
+              <div class="flow-preview" aria-hidden="true"><span>CV</span><b>+</b><span>Job post</span><b>→</b><span>Match</span></div>
+            </div>
+            <div class="stack"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Client-side processing</span></div>
+            <div class="project-links"><a href="https://github.com/Kelvyn94/cv-match-analyzer" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+          </article>
 
-      <div class="project">
-        <div class="idx">03</div>
-        <div>
-          <h3>Front-End Challenge Portfolio</h3>
-          <p>A set of production-quality, responsive UI builds — blog preview cards, recipe pages, QR components, newsletter forms — completed via Frontend Mentor.</p>
-          <div class="stack"><span>HTML5</span><span>CSS3</span><span>Responsive Design</span></div>
-          <a class="link" href="https://www.frontendmentor.io/profile/Kelvyn94" target="_blank" rel="noopener">View profile →</a>
-        </div>
-      </div>
+          <article class="project-card">
+            <div class="project-top"><span class="project-index">04 / PRODUCTIVITY</span><span class="project-status">Browser extension</span></div>
+            <h3>Table Exporter</h3>
+            <p>A Chrome extension that detects HTML tables on webpages, labels them using nearby headings and exports the selected data to CSV for spreadsheet workflows.</p>
+            <div class="preview" aria-label="Illustrative table export workflow">
+              <div class="preview-label">WEB DATA · SPREADSHEET READY</div>
+              <div class="flow-preview" aria-hidden="true"><span>Web table</span><b>→</b><span>Clean data</span><b>→</b><span>CSV</span></div>
+            </div>
+            <div class="stack"><span>JavaScript</span><span>Chrome Extension</span><span>Manifest V3</span><span>CSV</span></div>
+            <div class="project-links"><a href="https://github.com/Kelvyn94/table-exporter-extension" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+          </article>
 
-      <div class="project">
-        <div class="idx">04</div>
-        <div>
-          <h3>CV Match Toolchain — Job Posting Analyzer</h3>
-          <p>Paste a resume and a job posting to get an instant match score against a 70+ term keyword dictionary, plus exactly which skills are missing — fully client-side, no backend, nothing leaves the browser. Built alongside a companion browser extension for one-click capture from job posting pages; the extension is source-available for a live walkthrough on request.</p>
-          <div class="stack"><span>JavaScript</span><span>Client-side</span><span>Keyword Matching</span></div>
-          <div class="project-media">
-            <video controls muted playsinline preload="metadata" poster="assets/screenshots/cv-match-analyzer.png">
-              <source src="assets/videos/cv-match-analyzer-demo.mp4" type="video/mp4">
-            </video>
-            <div class="project-media-label">Demo — paste CV + job posting, get an instant match score</div>
-          </div>
-          <a class="link" href="https://github.com/Kelvyn94/cv-match-analyzer" target="_blank" rel="noopener">View repository →</a>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="idx">05</div>
-        <div>
-          <h3>Table Exporter — Chrome Extension</h3>
-          <p>Scans any webpage for HTML tables, auto-labels them using nearby headings, and exports clean, Excel/Sheets-ready CSV files in one click. Built with vanilla JavaScript on Manifest V3.</p>
-          <div class="stack"><span>JavaScript</span><span>Chrome Extension</span><span>Manifest V3</span></div>
-          <div class="project-media">
-            <video controls muted playsinline preload="metadata" poster="assets/screenshots/table-exporter.png">
-              <source src="assets/videos/table-exporter-demo.mp4" type="video/mp4">
-            </video>
-            <div class="project-media-label">Demo — scanning a live page and exporting a table to CSV</div>
-          </div>
-          <a class="link" href="https://github.com/Kelvyn94/table-exporter-extension" target="_blank" rel="noopener">View repository →</a>
+          <article class="project-card">
+            <div class="project-top"><span class="project-index">05 / WEB DEVELOPMENT</span><span class="project-status">Published work</span></div>
+            <h3>Frontend Mentor Builds</h3>
+            <p>A collection of focused interface exercises covering responsive layouts, component styling, forms and translating design references into working pages.</p>
+            <div class="stack"><span>HTML5</span><span>CSS3</span><span>Responsive design</span></div>
+            <div class="project-links"><a href="https://www.frontendmentor.io/profile/Kelvyn94" target="_blank" rel="noopener noreferrer">View profile ↗</a></div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="writing">
-      <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Writing samples</span></div>
-      <div class="writing-grid">
-        <div class="write-card">
-          <div class="tag">Research</div>
-          <h4><a href="writing/research-cross-market-divergence.html">Cross-Market Divergence as a Leading Signal</a></h4>
-          <p>A structured review of SMT divergence methodology across correlated forex and metals pairs.</p>
+      <div class="wrap">
+        <div class="section-head"><span class="section-number">04 /</span><h2 class="section-title">Technical writing & notes</h2></div>
+        <p class="section-intro">I document concepts, implementation decisions and lessons from building software. These samples show how I approach research and explain technical work.</p>
+        <div class="writing-grid">
+          <article class="writing-card"><div class="tag">Research · Markets</div><h3><a href="writing/research-cross-market-divergence.html">Cross-Market Divergence as a Leading Signal</a></h3><p>A structured review of SMT divergence methodology across correlated forex and metals pairs.</p></article>
+          <article class="writing-card"><div class="tag">Research · Matching</div><h3><a href="writing/research-matching-methods-comparison.html">Rule-Based vs. Model-Based Matching</a></h3><p>A comparison of approaches for automated CV-to-job-description matching.</p></article>
+          <article class="writing-card"><div class="tag">Technical · Data</div><h3><a href="writing/technical-trading-journal-schema.html">Designing a Trading Journal Schema</a></h3><p>Data modelling considerations for recording and analysing trades.</p></article>
+          <article class="writing-card"><div class="tag">Technical · Browser tools</div><h3><a href="writing/technical-table-export-extension.html">From DOM to CSV</a></h3><p>Notes on finding, labelling and exporting HTML tables with a browser extension.</p></article>
         </div>
-        <div class="write-card">
-          <div class="tag">Research</div>
-          <h4><a href="writing/research-matching-methods-comparison.html">Rule-Based vs. Model-Based Matching</a></h4>
-          <p>A comparative framework for automated resume-to-job-description scoring.</p>
-        </div>
-        <div class="write-card">
-          <div class="tag">Technical</div>
-          <h4><a href="writing/technical-trading-journal-schema.html">Designing a Trading Journal Schema</a></h4>
-          <p>Architecture notes from building Tradex — what a trade record actually needs to hold.</p>
-        </div>
-        <div class="write-card">
-          <div class="tag">Technical</div>
-          <h4><a href="writing/technical-table-export-extension.html">From DOM to CSV</a></h4>
-          <p>Build notes on a Manifest V3 extension that finds, labels, and exports HTML tables reliably.</p>
-        </div>
-      </div>
-      <div style="margin-top:24px;">
-        <a class="link" style="font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--amber); border-bottom:1px solid var(--amber-dim); padding-bottom:2px;" href="writing/index.html">View all writing (10 samples) →</a>
+        <a class="all-writing" href="writing/index.html">Browse all writing samples ↗</a>
       </div>
     </section>
 
-    <footer id="contact">
-      <h2>Have something to build, analyze, or write? Let's talk.</h2>
-      <div class="contact-links">
-        <a href="mailto:kmacharia584@gmail.com">Email →</a>
-        <a href="https://www.linkedin.com/in/kelvin-njoroge-48993422b/" target="_blank" rel="noopener">LinkedIn →</a>
-        <a href="https://github.com/Kelvyn94" target="_blank" rel="noopener">GitHub →</a>
-        <a href="https://www.upwork.com/freelancers/~01b34df07b54e43de4" target="_blank" rel="noopener">Upwork →</a>
-        <a href="https://www.fiverr.com/kelvinmachar912" target="_blank" rel="noopener">Fiverr →</a>
-        <a href="https://www.freelancer.com/u/Kelvyn94" target="_blank" rel="noopener">Freelancer →</a>
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2>Have a problem worth <span>solving?</span></h2>
+            <p>I'm open to suitable software development and IT opportunities, as well as practical freelance projects. Share what you're working on and let's discuss the requirements.</p>
+          </div>
+          <div class="contact-links" aria-label="Contact and professional profiles">
+            <a href="mailto:kmacharia584@gmail.com">Email ↗</a>
+            <a href="https://www.linkedin.com/in/kelvin-njoroge-48993422b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/Kelvyn94" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.upwork.com/freelancers/~01b34df07b54e43de4" target="_blank" rel="noopener noreferrer">Upwork ↗</a>
+            <a href="https://www.fiverr.com/kelvinmachar912" target="_blank" rel="noopener noreferrer">Fiverr ↗</a>
+            <a href="https://www.freelancer.com/u/Kelvyn94" target="_blank" rel="noopener noreferrer">Freelancer ↗</a>
+          </div>
+        </div>
       </div>
-      <div class="fine">Nairobi, Kenya — Based remote, working across timezones.</div>
-    </footer>
-  </div>
+    </section>
+  </main>
 
-<script>
-  const items = [
-    "REACT", "NODE.JS", "PYTHON", "FASTAPI", "FINANCIAL DATA ANALYSIS",
-    "TRADING TOOLS", "ACADEMIC WRITING", "TECHNICAL WRITING", "RESPONSIVE UI",
-    "GIT / GITHUB", "OPEN SOURCE"
-  ];
-  const track = document.getElementById('tickerTrack');
-  function renderTicker(){
-    let html = '';
-    for(let r=0; r<2; r++){
-      items.forEach(i => { html += `<span><b>${i}</b></span>`; });
-    }
-    track.innerHTML = html;
-  }
-  renderTicker();
-
-  const projectVideos = document.querySelectorAll('.project-media video');
-  if (projectVideos.length && 'IntersectionObserver' in window) {
-    const videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting && !entry.target.paused) {
-          entry.target.pause();
-        }
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Kelvin Njoroge Macharia</span><span>Kenya · Building with purpose</span></div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll(".mobile-menu a").forEach((link) => {
+      link.addEventListener("click", () => {
+        const menu = link.closest("details");
+        if (menu) menu.open = false;
       });
-    }, { threshold: 0.25 });
-    projectVideos.forEach(v => videoObserver.observe(v));
-  }
-</script>
+    });
+  </script>
 </body>
 </html>
